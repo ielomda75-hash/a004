@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viola Flower - Madar X</title>
+    <style>
+        /* إعدادات الألوان والمتغيرات */
+        :root {
+            --bg-body: #f3f5f4;
+            --bg-card: #ffffff;
+            --text-main: #333333;
+            --text-sub: #555555;
+            --footer-bg: #4a4a4a;
+            --shadow: 0 4px 15px rgba(0,0,0,0.08);
+            --accent-glow: #e91e63; /* لون وردي يناسب الزهور */
+            --stripe-color: rgba(185, 49, 95, 0.03);
+        }
+
+        .dark-mode {
+            --bg-body: #121212;
+            --bg-card: #1e1e1e;
+            --text-main: #ffffff;
+            --text-sub: #cccccc;
+            --footer-bg: #000000;
+            --shadow: 0 4px 20px rgba(0,0,0,0.4);
+            --accent-glow: #ff4081;
+            --stripe-color: rgba(255, 255, 255, 0.03);
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.4s ease;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: repeating-linear-gradient(-45deg, transparent, transparent 20px, var(--stripe-color) 20px, var(--stripe-color) 40px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .toggle-wrapper {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .switch { position: relative; display: inline-block; width: 50px; height: 24px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #ccc; transition: .4s; border-radius: 34px;
+        }
+        .slider:before {
+            position: absolute; content: ""; height: 16px; width: 16px;
+            left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%;
+        }
+        input:checked + .slider { background-color: var(--accent-glow); }
+        input:checked + .slider:before { transform: translateX(26px); }
+
+        .header-container {
+            width: 100%;
+            max-width: 500px;
+            margin-top: 60px;
+            padding: 0 15px;
+            box-sizing: border-box;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 250px;
+            background: #ddd;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 3px solid transparent;
+            animation: borderGlow 2s infinite alternate;
+        }
+
+        @keyframes borderGlow {
+            from { border-color: transparent; }
+            to { border-color: var(--accent-glow); }
+        }
+
+        .image-placeholder img { width: 100%; height: 100%; object-fit: cover; }
+
+        .info-card {
+            width: 90%;
+            max-width: 470px;
+            background: var(--bg-card);
+            margin-top: -30px;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            z-index: 10;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-sizing: border-box;
+        }
+
+        .info-card h1 { margin: 0; font-size: 24px; color: var(--text-main); }
+        .info-card p { margin: 8px 0 0; font-size: 15px; color: var(--text-sub); font-weight: 500; }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            margin: 25px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .slide {
+            display: flex;
+            align-items: center;
+            padding: 14px 20px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: fadeInSlide 0.5s forwards;
+        }
+
+        @keyframes fadeInSlide { to { opacity: 1; transform: translateX(0); } }
+
+        .slide:active { transform: scale(0.95); }
+
+        .icon { width: 30px; height: 30px; margin-left: 15px; }
+
+        /* ألوان الروابط */
+        .fb { border-left: 5px solid #1877f2; }
+        .ig { border-left: 5px solid #e1306c; }
+        .wa { border-left: 5px solid #25d366; }
+        .tk { border-left: 5px solid #000000; }
+
+        footer {
+            margin-top: auto;
+            width: 100%;
+            padding: 15px;
+            text-align: center;
+            background: var(--footer-bg);
+            font-size: 13px;
+            color: white;
+        }
+        footer a { color: #ffeb3b; text-decoration: none; font-weight: bold; }
+
+        /* انيميشن تتابعي */
+        .slide:nth-child(1) { animation-delay: 0.1s; }
+        .slide:nth-child(2) { animation-delay: 0.2s; }
+        .slide:nth-child(3) { animation-delay: 0.3s; }
+        .slide:nth-child(4) { animation-delay: 0.4s; }
+
+    </style>
+</head>
+<body>
+
+    <div class="toggle-wrapper">
+        <span>🌙</span>
+        <label class="switch">
+            <input type="checkbox" id="darkModeToggle">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <div class="header-container">
+        <div class="image-placeholder">
+            <img src="https://surveyheartmedia.s3.ap-south-1.amazonaws.com/files/cd0c33b0594e4433d1a8ca61f11ef7/69622f7e459753fa3e3859ce/sh_1768857381378.jpg" alt="Viola Flower">
+        </div>
+    </div>
+<br>
+<br>
+    <div class="info-card">
+        <h1>فيولا فلور - Viola Flower</h1>
+        <p>تنسيق بوكيهات ورد طبيعي وصناعي</p>
+    </div>
+
+    <div class="container">
+        <a href="https://www.facebook.com/share/1HB4QLvvKD/" class="slide fb">
+            <img src="https://cdn-icons-png.flaticon.com/512/124/124010.png" class="icon">
+            فيسبوك - Facebook
+        </a>
+        
+        <a href="https://www.instagram.com/lbhr9765?igsh=b2ttdDh6YmxueTVn" class="slide ig">
+            <img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" class="icon">
+            انستجرام - Instagram
+        </a>
+
+        <a href="https://wa.me/201066844379" class="slide wa">
+            <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" class="icon">
+            واتساب - WhatsApp
+        </a>
+
+        <a href="https://www.tiktok.com/@theseasare?_r=1&_d=di1el08a19jjb9&sec_uid=MS4wLjABAAAANeZWl4y9UyISaMsCeZk16X" class="slide tk">
+            <img src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" class="icon">
+            تيك توك - TikTok
+        </a>
+    </div>
+
+    <footer>
+        By <a href="https://ielomda75-hash.github.io/madarx/" target="_blank">Madar X </a>
+    </footer>
+
+    <script>
+        const toggle = document.getElementById('darkModeToggle');
+        toggle.addEventListener('change', () => {
+            document.body.classList.toggle('dark-mode');
+        });
+
+        // تحسين تجربة الضغط
+        const slides = document.querySelectorAll('.slide');
+        slides.forEach(slide => {
+            slide.addEventListener('click', function(e) {
+                const url = this.getAttribute('href');
+                // نترك الرابط يعمل بشكل طبيعي بعد التأثير البصري البسيط
+            });
+        });
+    </script>
+
+</body>
+</html>
